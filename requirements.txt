@@ -1,0 +1,8 @@
+requests        # 發送 Telegram API
+yfinance        # 抓股票資料
+python-dotenv   # 讀取 .env
+
+
+
+fastapi
+uvicorn
