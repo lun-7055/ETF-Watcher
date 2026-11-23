@@ -19,3 +19,28 @@ API正常？
 git init
 git add .
 git commit -m "Initial ETF Monitor"
+
+
+##  反正就是一直補觀念 哪都放一點
+PostgreSQL = 資料庫
+FastAPI = API
+n8n = 自動化
+Docker = 部署環境
+GitHub = 原始碼管理
+
+
+## 推git hub
+
+git remote set-url origin https://github.com/lun-7055/ETF01.git
+git remote -v
+
+#origin  https://github.com/lun-7055/ETF01.git (fetch)
+#origin  https://github.com/lun-7055/ETF01.git (push)
+
+成功後
+
+git commit -m "init ETF01"
+git branch -M main
+git push -u origin main
+
+終端機回傳 branch 'main' set up to track 'origin/main'
