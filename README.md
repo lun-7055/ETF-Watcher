@@ -18,7 +18,7 @@ API正常？
 
 git init
 git add .
-git commit -m "Initial ETF Monitor"
+git commit -m "Initial ETF Monitor"     #"版本名"
 
 
 ##  反正就是一直補觀念 哪都放一點
@@ -44,3 +44,42 @@ git branch -M main
 git push -u origin main
 
 終端機回傳 branch 'main' set up to track 'origin/main'
+
+# Images           不想被上傳的放.gitignore  
+image.jpg 
+
+
+
+
+
+
+
+## 建立映像檔
+
+在專案根目錄：
+
+PowerShell
+docker compose build
+
+## 成功會看到：
+
+Plain Text
+Successfully built
+## 啟動
+PowerShell
+docker compose up -d
+ 
+
+## 看到：
+
+Plain Text
+Creating stock-monitor ... done
+## 檢查
+PowerShell
+docker ps
+
+## 應該會看到：
+
+Plain Text
+stock-monitor
+0.0.0.0:8000->8000/tcp

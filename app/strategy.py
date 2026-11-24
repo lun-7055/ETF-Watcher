@@ -21,3 +21,4 @@ def analyze(symbol):
         "ma20": round(ma20, 2),
         "signal": signal
     }
+
