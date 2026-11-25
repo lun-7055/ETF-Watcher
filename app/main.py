@@ -4,46 +4,50 @@ from app.telegram import send_message
 
 app = FastAPI()
 
-
-@app.get("/")
-def root():
-
-    return {
-        "message": "ETF Monitor Running"
-    }
+symbols = [
+    "0050.TW",
+    "0056.TW",
+    "00878.TW",
+    "00919.TW"
+]
 
 
 @app.get("/check")
 def check():
 
-    symbols = [
-        "0050.TW",
-        "0056.TW",
-        "00878.TW",
-        "00919.TW"
-    ]
-
-
-    TARGETS = {
-    "0050.TW": 88,
-    "0056.TW": 42,
-    "00878.TW": 29,
-    "00919.TW": 27.5
-}
     results = []
 
     for symbol in symbols:
 
-        
-        data = analyze(symbol)
-        target = TARGETS[symbol]
-     # 警示條件
-        if data["price"] >= target:
-            send_message(
-                f"🚨 {symbol} 達到目標價\n"
-                f"目標：{target}\n"
-                f"目前：{data['price']}"
-            )
-        results.append(data)
-    return results
+        result = analyze(symbol)
+        results.append(result)
 
+        if result["signal"] == "BUY":
+
+            send_message(
+                f"""
+🟢 BUY SIGNAL
+
+標的: {result['symbol']}
+現價: {result['price']}
+
+MA20: {result['ma20']}
+乖離率: {result['bias']}%
+"""
+            )
+
+        elif result["signal"] == "SELL":
+
+            send_message(
+                f"""
+🔴 SELL SIGNAL
+
+標的: {result['symbol']}
+現價: {result['price']}
+
+MA20: {result['ma20']}
+乖離率: {result['bias']}%
+"""
+            )
+
+    return results
