@@ -1,4 +1,4 @@
-
+```text
 ┌────────────┐
 │   Docker   │
 └─────┬──────┘
@@ -29,7 +29,7 @@
 │       n8n          │
 │ Daily Scheduler    │
 └────────────────────┘
-
+```
 
 ETF Monitoring System
 
